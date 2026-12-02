@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whale Academy – Student Care & Feedback Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #1e58ff;
+            --bg-mid: #7e9af1;
+            --bg-bottom: #ffd2a6;
+            --accent-orange: #ff8a00;
+            --accent-orange-hover: #e07900;
+            --card-bg: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --input-bg: #f4f6f9;
+            --border-soft: #e2e8f0;
+            --info-bg: #f0f5ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 520px;
+            min-height: 580px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16), 0 6px 16px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-header { text-align: center; margin-bottom: 20px; }
+
+        .app-logo {
+            max-height: 78px;
+            max-width: 85%;
+            object-fit: contain;
+            border-radius: 14px;
+            background: #000;
+            padding: 4px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e5e9f0;
+            height: 7px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--bg-top), var(--accent-orange));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .step {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--info-bg);
+            color: var(--bg-top);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--bg-top);
+            font-weight: 800;
+            font-size: 22px;
+            margin: 0 0 10px;
+            line-height: 1.4;
+        }
+
+        p {
+            color: var(--text-light);
+            font-size: 14.5px;
+            margin: 0 0 18px;
+            line-height: 1.7;
+        }
+
+        .question-block {
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--border-soft);
+        }
+
+        .question-block:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 6px 0 14px;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            background-color: var(--input-bg);
+            font-family: inherit;
+            font-size: 14.5px;
+            color: var(--text-dark);
+            transition: all 0.25s ease;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--bg-mid);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(126, 154, 241, 0.16);
+        }
+
+        textarea { min-height: 90px; }
+
+        .options-list { display: flex; flex-direction: column; gap: 9px; }
+
+        .option-btn {
+            background: var(--input-bg);
+            color: var(--text-dark);
+            border: 2px solid transparent;
+            padding: 12px 15px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover { background: #e9eef5; }
+
+        .option-btn.selected {
+            background: var(--info-bg);
+            border-color: var(--bg-top);
+            color: var(--bg-top);
+        }
+
+        .conditional-box {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 14px;
+            background: #fff9f2;
+            border: 1px solid #ffd5a6;
+        }
+
+        .conditional-box.low-rating {
+            background: #fff5f5;
+            border-color: #feb2b2;
+        }
+
+        .conditional-label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .btn-row { display: flex; gap: 12px; margin-top: auto; padding-top: 18px; }
+
+        .primary-btn {
+            background-color: var(--accent-orange);
+            color: #fff;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 16px;
+            width: 100%;
+            font-size: 16.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            box-shadow: 0 8px 20px rgba(255, 138, 0, 0.28);
+            flex: 2;
+        }
+
+        .primary-btn:hover { background-color: var(--accent-orange-hover); transform: translateY(-2px); }
+
+        .primary-btn:disabled {
+            background-color: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secondary-btn {
+            background-color: var(--input-bg);
+            color: var(--text-dark);
+            border: none;
+            padding: 15px 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            flex: 1;
+        }
+
+        .secondary-btn:hover { background-color: #e2e8f0; }
+
+        .hidden { display: none !important; }
+
+        .loader-container { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="logo-header">
+        <img
+            id="brandLogo"
+            src="https://scontent.fcai19-5.fna.fbcdn.net/v/t39.30808-6/351119889_162491070130408_3700020314195774682_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=KvtZWgxX7I4Q7kNvwGiEfXb&_nc_oc=AdoCSyPC0W3okk-iYK7jtou55HU45h5eSANh8QNKoDUoqLVU_yGQohabJHSgWtyzTCg&_nc_zt=23&_nc_ht=scontent.fcai19-5.fna&_nc_gid=ONfRMH3c-f1_YDLMXwCoEg&_nc_ss=7b3a8&oh=00_AQXmOXZqfVamyhDzLil0KemjA80wtA5BKDrQ24wkSZAM_w&oe=6B15F5F7"
+            onerror="if(!this.dataset.fbFallback){this.dataset.fbFallback='1';this.src='Logo.jpg';}"
+            alt="شعار Whale Academy"
+            class="app-logo"
+        >
+    </div>
+
+    <div class="progress-container" id="progressBox">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <input type="hidden" id="instructorVal" value="">
+    <input type="hidden" id="q1Val" value="">
+    <input type="hidden" id="q2Val" value="">
+    <input type="hidden" id="q4Val" value="">
+    <input type="hidden" id="hrRatingVal" value="">
+    <input type="hidden" id="advisorRatingVal" value="">
+    <input type="hidden" id="opsRatingVal" value="">
+
+    <!-- شاشة المقدمة -->
+    <div class="step active" id="step0">
+        <div style="text-align: center; margin-bottom: 24px;">
+            <div style="font-size: 46px; margin-bottom: 8px;">🐋❤️</div>
+            <h2>Whale Academy – Student Care & Feedback Form</h2>
+            <p>حابين نعرف تجربتك معانا في Whale Academy لحد دلوقتي، ونتأكد إنك بتحقق أكبر استفادة ممكنة من الدبلومة.</p>
+            <p style="margin-bottom: 0;">رأيك مهم بالنسبة لنا، وهدفنا من الـ Feedback إننا نفهم احتياجاتك ونحدد فرص حقيقية لتحسين تجربتك وتطوير خدماتنا.</p>
+        </div>
+        <input type="text" id="userName" placeholder="اسمك بالكامل">
+        <input type="text" id="groupNum" placeholder="الجروب / الدفعة">
+        <div class="question-block" style="border-bottom:none; padding-bottom:0; margin-bottom:10px;">
+            <div class="question-title">المحاضر:</div>
+            <div class="options-list" id="instructorGroup">
+                <button type="button" class="option-btn" onclick="selectSingle('instructorVal', 'د محمد', this)">د محمد</button>
+                <button type="button" class="option-btn" onclick="selectSingle('instructorVal', 'د اسماء', this)">د اسماء</button>
+                <button type="button" class="option-btn" onclick="selectSingle('instructorVal', 'د مريم', this)">د مريم</button>
+            </div>
+        </div>
+        <div class="btn-row">
+            <button type="button" class="primary-btn" onclick="startForm()">ابدأ التقييم</button>
+        </div>
+    </div>
+
+    <!-- Section 1: Overall Experience -->
+    <div class="step" id="step1">
+        <span class="section-tag">Section 1</span>
+        <h2>Overall Experience</h2>
+
+        <div class="question-block">
+            <div class="question-title">1. بشكل عام، إيه تقييمك لتجربتك مع Whale Academy لحد دلوقتي؟</div>
+            <div class="options-list" id="q1Group">
+                <button type="button" class="option-btn" onclick="selectSingle('q1Val', 'ممتازة جدًا', this)">ممتازة جدًا</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q1Val', 'ممتازة', this)">ممتازة</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q1Val', 'جيدة', this)">جيدة</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q1Val', 'متوسطة', this)">متوسطة</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q1Val', 'محتاجة تحسين', this)">محتاجة تحسين</button>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">2. إلى أي مدى حاسس إنك بتستفيد من محتوى الدبلومة؟</div>
+            <div class="options-list" id="q2Group">
+                <button type="button" class="option-btn" onclick="selectSingle('q2Val', 'بستفيد جدًا وبقدر أطبق اللي بتعلمه.', this)">بستفيد جدًا وبقدر أطبق اللي بتعلمه.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q2Val', 'بستفيد، لكن محتاج تطبيق عملي أكتر.', this)">بستفيد، لكن محتاج تطبيق عملي أكتر.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q2Val', 'بفهم المحتوى لكن محتاج وقت عشان أطبقه.', this)">بفهم المحتوى لكن محتاج وقت عشان أطبقه.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q2Val', 'مش حاسس باستفادة كافية لحد دلوقتي.', this)">مش حاسس باستفادة كافية لحد دلوقتي.</button>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">3. إيه أكتر حاجة عجبتك في تجربتك معانا لحد دلوقتي؟</div>
+            <textarea id="q3Liked" placeholder="اكتب إجابتك هنا..."></textarea>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">4. هل واجهت أي صعوبات خلال رحلتك في الدبلومة؟</div>
+            <div class="options-list" id="q4Group">
+                <button type="button" class="option-btn" onclick="selectSingle('q4Val', 'لا، كل حاجة ماشية بشكل كويس.', this)">لا، كل حاجة ماشية بشكل كويس.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q4Val', 'صعوبة في فهم بعض الـ Topics.', this)">صعوبة في فهم بعض الـ Topics.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q4Val', 'صعوبة في الالتزام بالحضور.', this)">صعوبة في الالتزام بالحضور.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q4Val', 'محتاج دعم أو متابعة أكتر.', this)">محتاج دعم أو متابعة أكتر.</button>
+                <button type="button" class="option-btn" onclick="selectSingle('q4Val', 'عندي مشكلة تانية.', this)">عندي مشكلة تانية.</button>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">5. إيه الحاجة اللي تتمنى نطورها أو نضيفها عشان تجربتك تكون أفضل؟</div>
+            <textarea id="q5Improvement" placeholder="اكتب اقتراحاتك هنا..."></textarea>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="prevStep(0)">رجوع</button>
+            <button type="button" class="primary-btn" onclick="nextStep(2)">التالي</button>
+        </div>
+    </div>
+
+    <!-- Section 2: HR Assistant Evaluation -->
+    <div class="step" id="step2">
+        <span class="section-tag">Section 2</span>
+        <h2>HR Assistant Evaluation</h2>
+
+        <div class="question-block">
+            <div class="question-title">6. إزاي تقيّم تجربتك مع مسؤول متابعة الـ HR Assistant من حيث المساعدة، سرعة الاستجابة، والمتابعة معاك؟</div>
+            <div class="options-list" id="hrGroup">
+                <button type="button" class="option-btn" onclick="handleRating('hr', 1, '1 – ضعيف جدًا', this)">1 – ضعيف جدًا</button>
+                <button type="button" class="option-btn" onclick="handleRating('hr', 2, '2 – أقل من المتوقع', this)">2 – أقل من المتوقع</button>
+                <button type="button" class="option-btn" onclick="handleRating('hr', 3, '3 – متوسط', this)">3 – متوسط</button>
+                <button type="button" class="option-btn" onclick="handleRating('hr', 4, '4 – جيد جدًا', this)">4 – جيد جدًا</button>
+                <button type="button" class="option-btn" onclick="handleRating('hr', 5, '5 – ممتازه', this)">5 – ممتازه</button>
+            </div>
+
+            <div id="hrLowBox" class="conditional-box low-rating hidden">
+                <label class="conditional-label" for="hrLowReason">إيه الصعوبات أو المشاكل اللي واجهتك في التعامل مع مسؤول متابعة الـ HR؟ وإيه اللي شايف إنه محتاج يتحسن؟</label>
+                <textarea id="hrLowReason" placeholder="اكتب السبب والتفاصيل هنا..."></textarea>
+            </div>
+
+            <div id="hrMidBox" class="conditional-box hidden">
+                <label class="conditional-label" for="hrMidImprove">إيه اللي ممكن يتحسن عشان نقدم نتيجة أفضل في متابعة الـ HR Assistant؟</label>
+                <textarea id="hrMidImprove" placeholder="اكتب اقتراحك للتحسين..."></textarea>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="prevStep(1)">رجوع</button>
+            <button type="button" class="primary-btn" onclick="nextStep(3)">التالي</button>
+        </div>
+    </div>
+
+    <!-- Section 3: Career Advisor Evaluation -->
+    <div class="step" id="step3">
+        <span class="section-tag">Section 3</span>
+        <h2>Career Advisor Evaluation</h2>
+
+        <div class="question-block">
+            <div class="question-title">8. إزاي تقيّم تجربتك مع الـ Career Advisor من حيث التوجيه المهني، المساعدة، ومدى الاستفادة من النصائح المقدمة ليك؟</div>
+            <div class="options-list" id="advisorGroup">
+                <button type="button" class="option-btn" onclick="handleRating('advisor', 1, '1 – ضعيف جدًا', this)">1 – ضعيف جدًا</button>
+                <button type="button" class="option-btn" onclick="handleRating('advisor', 2, '2 – أقل من المتوقع', this)">2 – أقل من المتوقع</button>
+                <button type="button" class="option-btn" onclick="handleRating('advisor', 3, '3 – متوسط', this)">3 – متوسط</button>
+                <button type="button" class="option-btn" onclick="handleRating('advisor', 4, '4 – جيد جدًا', this)">4 – جيد جدًا</button>
+                <button type="button" class="option-btn" onclick="handleRating('advisor', 5, '5 – ممتاز', this)">5 – ممتاز</button>
+            </div>
+
+            <div id="advisorLowBox" class="conditional-box low-rating hidden">
+                <label class="conditional-label" for="advisorLowReason">إيه التحديات اللي واجهتك مع الـ Career Advisor؟ وإيه اللي كنت متوقع تحصل عليه ومقدرتش تحصل عليه؟</label>
+                <textarea id="advisorLowReason" placeholder="اكتب السبب والتحديات هنا..."></textarea>
+            </div>
+
+            <div id="advisorMidBox" class="conditional-box hidden">
+                <label class="conditional-label" for="advisorMidImprove">إيه اللي ممكن يتحسن عشان نقدم نتيجة أفضل مع الـ Career Advisor؟</label>
+                <textarea id="advisorMidImprove" placeholder="اكتب اقتراحك للتحسين..."></textarea>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="prevStep(2)">رجوع</button>
+            <button type="button" class="primary-btn" onclick="nextStep(4)">التالي</button>
+        </div>
+    </div>
+
+    <!-- Section 4: Operations Team Evaluation -->
+    <div class="step" id="step4">
+        <span class="section-tag">Section 4</span>
+        <h2>Operations Team Evaluation</h2>
+
+        <div class="question-block">
+            <div class="question-title">10. إزاي تقيّم تجربتك مع فريق Operations من حيث التواصل، تنظيم المواعيد، سرعة الاستجابة، والمتابعة؟</div>
+            <div class="options-list" id="opsGroup">
+                <button type="button" class="option-btn" onclick="handleRating('ops', 1, '1 – ضعيف جدًا', this)">1 – ضعيف جدًا</button>
+                <button type="button" class="option-btn" onclick="handleRating('ops', 2, '2 – أقل من المتوقع', this)">2 – أقل من المتوقع</button>
+                <button type="button" class="option-btn" onclick="handleRating('ops', 3, '3 – متوسط', this)">3 – متوسط</button>
+                <button type="button" class="option-btn" onclick="handleRating('ops', 4, '4 – جيد جدًا', this)">4 – جيد جدًا</button>
+                <button type="button" class="option-btn" onclick="handleRating('ops', 5, '5 – ممتاز', this)">5 – ممتاز</button>
+            </div>
+
+            <div id="opsLowBox" class="conditional-box low-rating hidden">
+                <label class="conditional-label" for="opsLowReason">إيه أكتر حاجة واجهتك في التعامل مع فريق Operations ومكنتش راضي عنها؟ وإيه اقتراحك لتحسين تجربتك معانا؟</label>
+                <textarea id="opsLowReason" placeholder="اكتب السبب والملاحظات هنا..."></textarea>
+            </div>
+
+            <div id="opsMidBox" class="conditional-box hidden">
+                <label class="conditional-label" for="opsMidImprove">إيه اللي ممكن يتحسن عشان نقدم نتيجة أفضل مع فريق Operations؟</label>
+                <textarea id="opsMidImprove" placeholder="اكتب اقتراحك للتحسين..."></textarea>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="prevStep(3)">رجوع</button>
+            <button type="button" class="primary-btn" id="submitBtn" onclick="finish()">
+                <span id="btnText">إرسال التقييم</span>
+                <span id="loading" class="loader-container hidden">
+                    <span class="spinner"></span> جاري الإرسال...
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- شاشة الشكر -->
+    <div class="step" style="text-align: center;" id="thanks">
+        <div style="font-size: 56px; margin-bottom: 14px;">🐋❤️</div>
+        <h2>Thank You!</h2>
+        <p style="font-weight: 700; color: var(--text-dark);">شكرًا لوقتك ومشاركتك رأيك معانا ❤️</p>
+        <p>إحنا في Whale Academy بنؤمن إن تطوير تجربتك بيبدأ من سماعك وفهم احتياجاتك، وهنفضل دايمًا نسعى إننا نقدم لك تجربة تعليمية أفضل.</p>
+        <p style="font-weight: 800; color: var(--bg-top); margin-bottom: 0;">Whale Academy 🐋❤️</p>
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxf2bFDE6a3Fa2oa1LrQNz1EKGEp0Uc7Xsgov4FQuWO20uFwPnhk2cJCL7xQxeB35g/exec';
+    const totalSteps = 4;
+
+    function startForm() {
+        document.getElementById('progressBox').style.display = 'block';
+        nextStep(1);
+    }
+
+    function updateProgress(stepNum) {
+        const pct = Math.max(0, Math.min(100, (stepNum / totalSteps) * 100));
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function nextStep(stepNum) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('step' + stepNum);
+        if (target) {
+            target.classList.add('active');
+            updateProgress(stepNum);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function prevStep(stepNum) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('step' + stepNum);
+        if (target) {
+            target.classList.add('active');
+            updateProgress(stepNum);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function getSelectedText(groupId, fallbackHiddenId) {
+        const selectedBtn = document.querySelector('#' + groupId + ' .option-btn.selected');
+        if (selectedBtn) return selectedBtn.textContent.trim();
+        const hiddenEl = document.getElementById(fallbackHiddenId);
+        return hiddenEl ? hiddenEl.value.trim() : '';
+    }
+
+    function selectSingle(hiddenId, value, btnEl) {
+        document.getElementById(hiddenId).value = value;
+        const parent = btnEl.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btnEl.classList.add('selected');
+    }
+
+    function handleRating(sectionKey, numericScore, labelText, btnEl) {
+        const hiddenMap = {
+            hr: 'hrRatingVal',
+            advisor: 'advisorRatingVal',
+            ops: 'opsRatingVal'
+        };
+        document.getElementById(hiddenMap[sectionKey]).value = labelText;
+
+        const parent = btnEl.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btnEl.classList.add('selected');
+
+        const lowBox = document.getElementById(sectionKey + 'LowBox');
+        const midBox = document.getElementById(sectionKey + 'MidBox');
+
+        lowBox.classList.add('hidden');
+        midBox.classList.add('hidden');
+
+        if (numericScore <= 2) {
+            lowBox.classList.remove('hidden');
+        } else if (numericScore === 3) {
+            midBox.classList.remove('hidden');
+        }
+    }
+
+    function buildFollowupText(lowVal, midVal) {
+        if (lowVal && midVal) {
+            return "السبب/التفاصيل: " + lowVal + " | تحسين مقترح: " + midVal;
+        }
+        return lowVal || midVal || "";
+    }
+
+    function finish() {
+        const btn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const loading = document.getElementById('loading');
+
+        btn.disabled = true;
+        btnText.classList.add('hidden');
+        loading.classList.remove('hidden');
+
+        const userName = document.getElementById('userName').value.trim();
+        const groupNum = document.getElementById('groupNum').value.trim();
+        const instructor = getSelectedText('instructorGroup', 'instructorVal');
+        const q1 = getSelectedText('q1Group', 'q1Val');
+        const q2 = getSelectedText('q2Group', 'q2Val');
+        const q3 = document.getElementById('q3Liked').value.trim();
+        const q4 = getSelectedText('q4Group', 'q4Val');
+        const q5 = document.getElementById('q5Improvement').value.trim();
+
+        const hrRating = getSelectedText('hrGroup', 'hrRatingVal');
+        const hrLow = document.getElementById('hrLowReason').value.trim();
+        const hrMid = document.getElementById('hrMidImprove').value.trim();
+
+        const advisorRating = getSelectedText('advisorGroup', 'advisorRatingVal');
+        const advisorLow = document.getElementById('advisorLowReason').value.trim();
+        const advisorMid = document.getElementById('advisorMidImprove').value.trim();
+
+        const opsRating = getSelectedText('opsGroup', 'opsRatingVal');
+        const opsLow = document.getElementById('opsLowReason').value.trim();
+        const opsMid = document.getElementById('opsMidImprove').value.trim();
+
+        const formData = new URLSearchParams();
+        formData.append('formType', 'feedback');
+        formData.append('sheetName', 'FEEDBACK');
+
+        formData.append('userName', userName);
+        formData.append('groupNum', groupNum);
+        formData.append('instructor', instructor);
+        formData.append('overallExperience', q1);
+        formData.append('contentBenefit', q2);
+        formData.append('likedMost', q3);
+        formData.append('difficulties', q4);
+        formData.append('generalImprovement', q5);
+
+        formData.append('hrAssistantRating', hrRating);
+        formData.append('hrAssistantFollowup', buildFollowupText(hrLow, hrMid));
+
+        formData.append('careerAdvisorRating', advisorRating);
+        formData.append('careerAdvisorFollowup', buildFollowupText(advisorLow, advisorMid));
+
+        formData.append('operationsRating', opsRating);
+        formData.append('operationsFollowup', buildFollowupText(opsLow, opsMid));
+
+        fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+        })
+        .then(() => {
+            document.getElementById('progressBox').style.display = 'none';
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('thanks').classList.add('active');
+        })
+        .catch(() => {
+            alert('حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى.');
+            btn.disabled = false;
+            btnText.classList.remove('hidden');
+            loading.classList.add('hidden');
+        });
+    }
+</script>
+
+</body>
+</html>
